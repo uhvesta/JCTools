@@ -528,7 +528,10 @@ public class NonBlockingIdentityHashMap<TypeK, TypeV>
             for (TypeK K : keySet())
             {
                 final TypeV V = get(K);  // Do an official 'get'
-                t.put(K, V);
+                if (V != null)
+                {
+                    t.put(K, V);
+                }
             }
             return t;
         }
@@ -1608,8 +1611,11 @@ public class NonBlockingIdentityHashMap<TypeK, TypeV>
         for (Object K : keySet())
         {
             final Object V = get(K);  // Do an official 'get'
-            s.writeObject(K);         // Write the <TypeK,TypeV> pair
-            s.writeObject(V);
+            if (V != null)
+            {
+                s.writeObject(K);         // Write the <TypeK,TypeV> pair
+                s.writeObject(V);
+            }
         }
         s.writeObject(null);        // Sentinel to indicate end-of-data
         s.writeObject(null);

@@ -1586,8 +1586,11 @@ public class NonBlockingHashMapLong<TypeV>
         for (long K : keySet())
         {
             final Object V = get(K);  // Do an official 'get'
-            s.writeLong(K);         // Write the <long,TypeV> pair
-            s.writeObject(V);
+            if (V != null)
+            {
+                s.writeLong(K);         // Write the <long,TypeV> pair
+                s.writeObject(V);
+            }
         }
         s.writeLong(NO_KEY);        // Sentinel to indicate end-of-data
         s.writeObject(null);
@@ -1633,7 +1636,13 @@ public class NonBlockingHashMapLong<TypeV>
             t.clear();
             // Now copy sanely
             for (long K : keySetLong())
-                t.put(K, get(K));
+            {
+                final TypeV V = get(K);
+                if (V != null)
+                {
+                    t.put(K, V);
+                }
+            }
             return t;
         }
         catch (CloneNotSupportedException e)
